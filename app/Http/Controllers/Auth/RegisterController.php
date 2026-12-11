@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Notifications\WelcomeEmail;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -48,7 +49,7 @@ class RegisterController extends Controller
     protected function validator(array $data)
     {
         return Validator::make($data, [
-            'name' => ['required', 'string', 'max:255'],
+            'full_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
@@ -61,10 +62,33 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
-        return User::create([
-            'name' => $data['name'],
+        //Asi es como esta en el video, pero no es necesario hacerlo tal cual
+        /*
+         $user = User::create([
+            'full_name' => $data['full_name'],
             'email' => $data['email'],
-            'password' => Hash::make($data['password']),
+            'password' => Hash::make($data['password'])
         ]);
+
+        $user->notify(new WelcomeEmail($user)); 
+            //crea la notificación y le pasa el usuario como argumento para que pueda utilizar sus datos.
+        return $user;
+        */
+
+        $user = User::create([
+            'full_name' => $data['full_name'],
+            'email' => $data['email'],
+            'password' => Hash::make($data['password'])
+        ]);
+
+        //$user->notify(): indica que ese usuario recibirá la notificación.
+        $user->notify(new WelcomeEmail());
+        /*
+        No es necesario pasarle $user (a no ser de que se este llamndo en el constructor welcomeemail),
+        ya que en la funcion toEmail ya existe una variable que hace referencia al usuario
+        */
+        return $user;
+       
+        
     }
 }
