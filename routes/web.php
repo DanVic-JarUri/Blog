@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\HomeController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -19,4 +22,28 @@ Route::get('/', function () {
 
 Auth::routes();
 
+//Controlador principal
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/home.all-categories', [HomeController::class, 'allCategories'])->name('all-categories');
+
+/*
+-----------------------------
+    Artículos
+-----------------------------
+*/
+#Index
+Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
+
+#Create y Store
+Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create');
+Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
+
+#Edit y update
+Route::get('articles/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
+Route::put('articles/{article}', [ArticleController::class, 'update'])->name('articles.update');
+
+#Show
+Route::get('articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
+
+#Delete
+Route::delete('articles/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy');
