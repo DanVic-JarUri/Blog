@@ -112,12 +112,15 @@ class ArticleController extends Controller
     public function destroy(Article $article)
     {
         //Eliminar imagen del artículo
-        if($article->hasFile('image')){
+        if($article->image){
             //File::delete(public_path('storage/' . $article->image));
             Storage::disk('public')->delete($article->image);
             /*
-            Ambas lienas hacen lo mismo, solo que en la segunda no es necesario especificar 
-            la ruta completa ya que laravel sabe que se trabaja con la carpeta public
+            Ambas lineas hacen lo mismo, solo que en la segunda no es necesario especificar 
+            la ruta completa ya que:
+                - Le estamos diciendo que trabaje con la carpeta public
+                - Laravel utiliza la configuración de filesystems para completar la ruta,
+                  obteniendo: storage/app/public 
             */
         }
 

@@ -84,7 +84,7 @@ class RegisterController extends Controller
         //$user->notify(): indica que ese usuario recibirá la notificación.
         $user->notify(new WelcomeEmail());
         /*
-        No es necesario pasarle $user (a no ser de que se este llamndo en el constructor welcomeemail),
+        No es necesario pasarle $user (a no ser de que se este llamando en el constructor welcomeemail),
         ya que en la funcion toEmail ya existe una variable que hace referencia al usuario
         */
         return $user;

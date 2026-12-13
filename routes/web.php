@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -20,10 +23,8 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Auth::routes();
-
 //Controlador principal
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::get('/home.all-categories', [HomeController::class, 'allCategories'])->name('all-categories');
 
 /*
@@ -39,11 +40,52 @@ Route::get('/articles/create', [ArticleController::class, 'create'])->name('arti
 Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
 
 #Edit y update
-Route::get('articles/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
-Route::put('articles/{article}', [ArticleController::class, 'update'])->name('articles.update');
-
-#Show
-Route::get('articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
+Route::get('/articles/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
+Route::put('/articles/{article}', [ArticleController::class, 'update'])->name('articles.update');
 
 #Delete
-Route::delete('articles/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy');
+Route::delete('/articles/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy');
+
+#Show (este es el único metodo público)
+Route::get('/article/{article}', [ArticleController::class, 'show'])->name('articles.show');
+
+/*
+-----------------------------
+    Categorías
+-----------------------------
+*/
+
+Route::resource('categories', CategoryController::class)
+                ->except('show')
+                ->names('categories');
+/*
+Esta es una forma más corta de establecer las rutas. Como todas las rutas empiezan por
+'categories', esta se pone al inicio. Luego se llama al controladorcorrespondiente y laravel
+se encarga de completar la ruta con los metodos dentro de este.
+Como no se va a utilizar el metodo show, le decimos a laravel que no genere esa ruta
+names() cumple la misma funcion que name()
+*/
+
+//Resource no crea las rutas para metodos creados por uno
+Route::get('/category/{category}', [CategoryController::class, 'detail'])->name('category.detail');
+
+/*
+-----------------------------
+    Comentarios
+-----------------------------
+*/
+Route::resource('comments', CommentController::class)
+        ->only('index', 'destroy')->names('comments');
+
+//Route::post('/comment', [CommentController::class, 'store'])->name('comments.store');
+Route::post('/comment', [CommentController::class, 'store'])->name('comments.store');
+
+/*
+-----------------------------
+    Perfiles
+-----------------------------
+*/
+Route::resource('profiles', ProfileController::class)
+                ->only('edit', 'update')->names('profiles');
+
+Auth::routes();

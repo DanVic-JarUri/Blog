@@ -11,15 +11,7 @@ class WelcomeEmail extends Notification
 {
     use Queueable;
 
-    /**
-     * Create a new notification instance.
-     *
-     * @return void
-     */
-
-    /*
-
-    este seria el constructor si paso la variable $user en RegisterController
+    /*este seria el constructor si paso la variable $user en RegisterController
     public function __construct(User $user)
     {
         $this->user = $user;
@@ -30,12 +22,7 @@ class WelcomeEmail extends Notification
         //
     }
 
-    /**
-     * Get the notification's delivery channels.
-     *
-     * @param  mixed  $notifiable
-     * @return array
-     */
+    
     public function via($notifiable)
     {
         return ['mail'];
@@ -47,6 +34,7 @@ class WelcomeEmail extends Notification
      * @param  mixed  $notifiable
      * @return \Illuminate\Notifications\Messages\MailMessage
      */
+    
     public function toMail($notifiable)
     {
         return (new MailMessage)

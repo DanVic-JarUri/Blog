@@ -1,0 +1,103 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\ProfileRequest;
+use App\Models\Profile;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+
+class ProfileController extends Controller
+{
+    public function index()
+    {
+        //
+    }
+
+    public function create()
+    {
+        //
+    }
+
+    public function store(Request $request)
+    {
+        //
+    }
+
+    public function show(Profile $profile)
+    {
+        //
+    }
+
+    public function edit(Profile $profile)
+    {
+        return view('subscriber.profiles.edit', compact('profile'));
+    }
+
+    public function update(ProfileRequest $request, Profile $profile)
+    {
+        /** @var \App\Models\User $user */
+        //Notación PHPDoc para ayudar a Intelephense a identificar la variable $user como una instancia del modelo User
+        $user = Auth::user();
+
+        if($request->hasFile('photo')){
+            //Eliminar foto anterior
+            Storage::disk('public')->delete($profile->photo);
+
+            //Asignar nueva foto
+            //$profile['photo'] = $request->file('photo')->store('profiles');
+            $photo = $request['photo']->store('profiles'); #Esta es otra forma de hacerlo 
+        }
+        else{
+            $photo = $user->profile->photo;
+        }
+
+        //El metodo de actualización sera distinto debido a que se actualizaran dos modelos
+
+        //Asignar nombre y correo (datos de Usuario)
+        $user->full_name = $request->full_name;
+        $user->email = $request->email;
+
+        //Asignar foto (Profile)
+        $user->profile->photo = $photo;
+
+        //Guardar campos de usuario perfíl
+        $user->save(); #Da error sin la notación PHPDoc
+        $user->profile->save(); #Este funciona porque intelephense reconoce que es una instancia de profile debido a la relación definida en el modelo
+
+        return redirect()->route('profiles.edit', $user->profile->id);
+
+        /* Asi sería utilizando el metodo update. Ambas formas son validas, pero voy a dejar la del profesor y esta
+           comentada para tener ambas formas de realizar una modificación
+        $user->update([
+            'full_name' => $request->full_name,
+            'email' => $request->email
+        ]);
+        
+        $user->profile->update([
+            'photo' => $photo
+        ]);
+
+        También voy a dejar el metodo transaction
+
+        DB::transaction(function () use ($user, $photo, $request) {
+
+            $user->update([
+                'full_name' => $request->full_name,
+                'email' => $request->email
+            ]);
+
+            $user->profile->update([
+                'photo' => $photo
+            ]);
+
+        });
+        */
+    }
+
+    public function destroy(Profile $profile)
+    {
+        //
+    }
+}
