@@ -79,6 +79,8 @@ class CategoryController extends Controller
     public function destroy(Category $category)
     {
         //Eliminar imagen de la categoría
+        //hasFile es un metodo de request, que es el encargado de traer los datos del formulario.
+        //Como aqui no se esta usando request, solo hay que comprobar si existe una ruta en el campo image
         if($category->image){
             Storage::disk('public')->delete($category->image);
         }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileRequest;
+use App\Models\Article;
 use App\Models\Profile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -27,7 +28,15 @@ class ProfileController extends Controller
 
     public function show(Profile $profile)
     {
-        //
+        //Obtener artículos públicos del usuario
+        $articles = Article::where([
+            ['user_id', $profile->user_id],
+            ['status', 1]
+        ])->simplePaginate(8);
+
+        //Vista accesible por acualquier usuario en donde se mostraran los artículos
+        return view('subscriber.profiles.show', compact('profile','articles'));
+
     }
 
     public function edit(Profile $profile)
@@ -62,7 +71,14 @@ class ProfileController extends Controller
         //Asignar foto (Profile)
         $user->profile->photo = $photo;
 
-        //Guardar campos de usuario perfíl
+        //Asignar datos adicionales de Perfil
+        $user->profile->profession = $request->profession;
+        $user->profile->about = $request->about;
+        $user->profile->twitter = $request->twitter;
+        $user->profile->linkedin = $request->linkedin;
+        $user->profile->facebook = $request->facebook;
+
+        //Guardar campos de usuario y perfíl
         $user->save(); #Da error sin la notación PHPDoc
         $user->profile->save(); #Este funciona porque intelephense reconoce que es una instancia de profile debido a la relación definida en el modelo
 

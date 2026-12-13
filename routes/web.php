@@ -86,6 +86,6 @@ Route::post('/comment', [CommentController::class, 'store'])->name('comments.sto
 -----------------------------
 */
 Route::resource('profiles', ProfileController::class)
-                ->only('edit', 'update')->names('profiles');
+                ->only('show', 'edit', 'update')->names('profiles');
 
 Auth::routes();
