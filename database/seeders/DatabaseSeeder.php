@@ -38,7 +38,7 @@ class DatabaseSeeder extends Seeder
         $this->call(UserSeeder::class);
 
         //Llamar seeder de Profile
-        $this->call(ProfileSeeder::class);
+        //$this->call(ProfileSeeder::class);
 
         //Factories
         Category::factory(8)->create();

@@ -49,6 +49,29 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
+    //Crear un perfil cuando se crea un usuario
+    protected static function boot(){
+        parent::boot();
+        //Asignar perfil al crear usuario
+        static::created(function($user){
+            $user->profile()->create();
+        });
+    }
+
+    /*
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::created(function($user) {
+            $user->profile()->create([
+                'photo' => 'img/user-default.png'
+            ]);
+        });
+    }
+    */
+
+
     //Relación uno a uno user-profile
     public function profile(){
         return $this->hasOne(Profile::class);

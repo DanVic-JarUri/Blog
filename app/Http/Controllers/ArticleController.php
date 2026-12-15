@@ -59,6 +59,7 @@ class ArticleController extends Controller
 
     public function show(Article $article)
     {
+        $this->authorize('published', $article);
         /*
         comments() viene del modelo de Article y corresponde a la relación de uno muchos que tiene con Comment
         $comments obtiene los comentarios asociados a cada articulo correspondiente y muestra los primeros 5.

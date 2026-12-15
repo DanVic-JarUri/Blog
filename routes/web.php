@@ -19,13 +19,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
 //Controlador principal
-Route::get('/home', [HomeController::class, 'index'])->name('home');
-Route::get('/home.all-categories', [HomeController::class, 'allCategories'])->name('all-categories');
+Route::get('/', [HomeController::class, 'index'])->name('home.index');
+Route::get('/all-categories', [HomeController::class, 'allCategories'])->name('home.allCategories');
 
 /*
 -----------------------------
@@ -67,7 +63,7 @@ names() cumple la misma funcion que name()
 */
 
 //Resource no crea las rutas para metodos creados por uno
-Route::get('/category/{category}', [CategoryController::class, 'detail'])->name('category.detail');
+Route::get('/category/{category}', [CategoryController::class, 'detail'])->name('categories.detail');
 
 /*
 -----------------------------
