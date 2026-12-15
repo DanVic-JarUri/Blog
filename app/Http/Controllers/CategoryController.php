@@ -93,6 +93,8 @@ class CategoryController extends Controller
 
     public function detail(Category $category){
         
+        $this->authorize('published', $category);
+
         $articles = Article::where([
             ['category_id', $category->id],
             ['status', '1']

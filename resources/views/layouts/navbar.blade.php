@@ -1,7 +1,7 @@
 <div class="category-container">
     <ul>
         <li class="nav-item {{ request()->routeIs('home.index') ? 'active' : '' }}">
-            <a href="{{ route('home.index') }}">Todo</a>
+            <a href="{{ route('home.index') }}">Todos los Artículos</a>
         </li>         
 
         @foreach ($navbar as $category)
