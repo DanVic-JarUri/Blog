@@ -25,7 +25,7 @@ class CommentRequest extends FormRequest
     {
         return [
             'value' => 'required|numeric|min:1|max:5',
-            'descripction' => 'required|max:255',
+            'description' => 'required|max:255',
             'article_id' => 'required'
         ];
     }

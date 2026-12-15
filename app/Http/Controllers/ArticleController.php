@@ -59,6 +59,7 @@ class ArticleController extends Controller
 
     public function show(Article $article)
     {
+        //Comprueba que el articulo al que se quiere acceder sea publico
         $this->authorize('published', $article);
         /*
         comments() viene del modelo de Article y corresponde a la relación de uno muchos que tiene con Comment

@@ -47,7 +47,7 @@ class CommentController extends Controller
         if(!$result and $article->status == 1){//si $result NO es verdadero y status es 1
             Comment::create([
                 'value' => $request->value,
-                'descripction' => $request->description,
+                'description' => $request->description,
                 'user_id' => Auth::user()->id,
                 'article_id' => $request->article_id
             ]);

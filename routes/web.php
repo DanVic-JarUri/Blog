@@ -73,7 +73,6 @@ Route::get('/category/{category}', [CategoryController::class, 'detail'])->name(
 Route::resource('comments', CommentController::class)
         ->only('index', 'destroy')->names('comments');
 
-//Route::post('/comment', [CommentController::class, 'store'])->name('comments.store');
 Route::post('/comment', [CommentController::class, 'store'])->name('comments.store');
 
 /*

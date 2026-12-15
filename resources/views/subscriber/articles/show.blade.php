@@ -48,10 +48,20 @@
         <h2>Comentarios</h2>
     </div>
 
-    <p class="alert-post">Para comentar debe iniciar sesión</p>
+    <!--Comprueba que la sesión este iniciada-->
+    @if(Auth::check())
+        @include('subscriber.comments.create')
+    @else
+        <p class="alert-post">Para comentar debe iniciar sesión</p>
+    @endif
 
+    <!--Muestra error si ya existe un comentario del usuario -->
+    @if(session('success-error'))
     <div class="text-danger text-center">
-        <p class="fs-5"></p>
+        <p class="fs-5">{{session('success-error')}}</p>
     </div>
+    @endif
+
+    @include('subscriber.comments.show')
 
 @endsection
