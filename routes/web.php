@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CommentController;
@@ -22,6 +23,14 @@ use Illuminate\Support\Facades\Route;
 //Controlador principal
 Route::get('/', [HomeController::class, 'index'])->name('home.index');
 Route::get('/all-categories', [HomeController::class, 'allCategories'])->name('home.allCategories');
+
+/*
+-----------------------------
+    Adiministrador
+-----------------------------
+*/
+
+Route::get('/admin', [AdminController::class, 'index'])->name('admin.index');
 
 /*
 -----------------------------
