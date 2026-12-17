@@ -334,19 +334,19 @@ return [
             'text' => 'Artículos',
             'route' => 'articles.index',
             'icon' => 'fas fa-poll',
-            'active' => ['articles*'] //Todo lo que lleve la palabra articles sera resaltado
+            'active' => ['admin/articles*'] //Todo lo que lleve la palabra articles sera resaltado
         ],
         [
             'text' => 'Categorías',
             'route' => 'categories.index',
             'icon' => 'fas fa-poll',
-            'active' => ['categories*']
+            'active' => ['admin/categories*']
         ],
         [
             'text' => 'Comentarios',
             'route' => 'comments.index',
             'icon' => 'fas fa-poll',
-            'active' => ['comments*']
+            'active' => ['admin/comments*']
         ],
         
     ],

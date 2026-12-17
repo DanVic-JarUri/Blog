@@ -54,5 +54,20 @@
 
 @section('adminlte_js')
     @stack('js')
+    
+    <script src="{{asset('vendor/jQuery-Plugin-stringToSlug-1.3.0/jquery.stringToSlug.min.js')}}"></script>
+
+    <script>
+
+        $(document).ready( function() {
+            $("#title_name").stringToSlug({
+                setEvents: 'keyup keydown blur',
+                getPut: '#slug',
+                space: '-'
+            });
+        });
+
+    </script>
+
     @yield('js')
 @stop

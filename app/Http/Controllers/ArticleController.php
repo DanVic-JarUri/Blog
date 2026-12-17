@@ -61,6 +61,7 @@ class ArticleController extends Controller
     {
         //Comprueba que el articulo al que se quiere acceder sea publico
         $this->authorize('published', $article);
+        
         /*
         comments() viene del modelo de Article y corresponde a la relación de uno muchos que tiene con Comment
         $comments obtiene los comentarios asociados a cada articulo correspondiente y muestra los primeros 5.
@@ -76,6 +77,7 @@ class ArticleController extends Controller
 
     public function edit(Article $article)
     {
+        $this->authorize('view', $article);
         //Es lo mismo que el create, pero llama a una vista distinta
          $categories = Category::select(['id', 'name'])
                                 ->where('status', 1)
@@ -88,6 +90,8 @@ class ArticleController extends Controller
 
     public function update(ArticleRequest $request, Article $article)
     {
+        $this->authorize('update', $article);
+
         //Si el usuario sube una nueva imagen
         if($request->hasFile('image')){
             //Eliminar imagen anterior de la carpeta articles en storage
@@ -113,6 +117,8 @@ class ArticleController extends Controller
 
     public function destroy(Article $article)
     {
+        $this->authorize('delete', $article);
+
         //Eliminar imagen del artículo
         if($article->image){
             //File::delete(public_path('storage/' . $article->image));
