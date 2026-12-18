@@ -13,11 +13,11 @@ class CommentController extends Controller
 {
     public function index()
     {
-        //Obtener los comentarios publicados por el usuario
+        //Obtener los comentarios en los artículos publicados por el usuario
         $comments = DB::table('comments as c')
                         ->join('articles as a', 'c.article_id', '=', 'a.id')
                         ->join('users as u', 'c.user_id', '=', 'u.id')
-                        ->select('c.value', 'c.description', 'a.title', 'u.full_name')
+                        ->select('c.id', 'c.value', 'c.description', 'a.title', 'u.full_name')
                         ->where('a.user_id', Auth::user()->id)
                         ->orderBy('a.id', 'desc')
                         ->get();

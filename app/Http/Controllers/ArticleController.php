@@ -61,7 +61,6 @@ class ArticleController extends Controller
     {
         //Comprueba que el articulo al que se quiere acceder sea publico
         $this->authorize('published', $article);
-        
         /*
         comments() viene del modelo de Article y corresponde a la relación de uno muchos que tiene con Comment
         $comments obtiene los comentarios asociados a cada articulo correspondiente y muestra los primeros 5.

@@ -1,59 +1,78 @@
 @extends('adminlte::page')
 
-@section('title', 'Panel de administración')
+@section('title', 'Mis Categorías')
 
 @section('content_header')
-<h2>Administra tus categorías</h2>
+<h2>Administra tus Categorías</h2>
 @endsection
 
 @section('content')
 
-<div class="card">
-    
-    <div class="card-header">
-        <a class="btn btn-primary" href="#">Crear categoría</a>
-    </div>
-    
-    <div class="card-body">
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Nombre</th>
-                    <th>Estado</th>
-                    <th>Destacado</th>
-                </tr>
-            </thead>
+    @if(session('success-create'))
+        <div class="alert alert-info">
+            {{session('success-create')}}
+        </div>
+    @elseif(session('success-update'))
+        <div class="alert alert-info">
+            {{session('success-update')}}
+        </div>
+    @elseif(session('success-delete'))
+        <div class="alert alert-info">
+            {{session('success-delete')}}
+        </div>
+    @endif
 
-            <tbody>
-                
-                <tr>
-                    <td></td>
-                    <td>
-                        <input type="checkbox" name="status" id="status" class="form-check-input ml-3"
-                            disabled>
-                    </td>
-                    <td>
-                        <input type="checkbox" name="is_featured" id="is_featured" class="form-check-input ml-4"
-                            disabled>
-                    </td>
+    <div class="card">
+        
+        <div class="card-header">
+            <a class="btn btn-primary" href="{{route('categories.create')}}">Crear Categoría</a>
+        </div>
+        
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Estado</th>
+                        <th>¿Es Destacado?</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach($categories as $category)
+                        <tr>
+                            <td>{{$category->name}}</td>
+                            <td>
+                                <input type="checkbox" name="status" id="status" class="form-check-input ml-3"
+                                    disabled {{$category->status == 1 ? 'checked' : ''}}>
+                            </td>
+                            <td>
+                                <input type="checkbox" name="is_featured" id="is_featured" class="form-check-input ml-4"
+                                    disabled {{$category->is_featured == 1 ? 'checked' : ''}}>
+                            </td>
 
 
-                    <td width="10px"><a href="#"
-                            class="btn btn-primary btn-sm mb-2">Editar</a></td>
-                   
-                    <td width="10px">
-                        <form action="#" method="POST">
-                            <input type="submit" value="Eliminar" class="btn btn-danger btn-sm">
-                        </form>
-                    </td>
+                            <td width="10px"><a href="{{route('categories.edit', $category->slug)}}"
+                                    class="btn btn-primary btn-sm mb-2">Editar</a></td>
+                        
+                            <td width="10px">
+                                <form action="{{route('categories.destroy', $category->slug)}}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <input type="submit" value="Eliminar" class="btn btn-danger btn-sm">
+                                </form>
+                            </td>
 
-                </tr>
-            </tbody>
-        </table>
+                        </tr>
+                    @endforeach
 
-        <div class="text-center mt-3">
-            
+                </tbody>
+            </table>
+
+            <div class="text-center mt-3">
+                {{$categories->links()}}
+            </div>
         </div>
     </div>
-</div>
 @endsection

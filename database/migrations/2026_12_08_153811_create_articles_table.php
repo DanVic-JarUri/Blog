@@ -30,11 +30,11 @@ return new class extends Migration
                 ->onDelete('set null');
             
             //Relación con categoría (unoa a muchos)
-            $table ->unsignedBigInteger('category_id');
+            $table ->unsignedBigInteger('category_id')->nullable();
             $table->foreign('category_id')
                 ->references('id')
                 ->on('categories')
-                ->onDelete('cascade'); 
+                ->onDelete('set null'); 
                 //este se deja como cascade solo para usar los dos metodos, si uno quiere puede dejar los dos iguales
 
             $table->timestamps();

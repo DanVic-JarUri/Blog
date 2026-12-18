@@ -28,7 +28,7 @@ class ArticlePolicy
      * @param  \App\Models\Article  
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function view(User $user, Article $article)
+    public function view(?User $user, Article $article)
     {
         return $user->id == $article->user_id;
     }
@@ -89,7 +89,7 @@ class ArticlePolicy
     }
 
     public function published(?User $user, Article $article){
-        if($article->status == 1){
+        if($article->status == 1 || ($user && $user->id == $article->user_id)){
             return true;
         }
         else{

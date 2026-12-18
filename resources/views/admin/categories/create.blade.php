@@ -1,6 +1,6 @@
 @extends('adminlte::page')
 
-@section('title', 'Crear categoría')
+@section('title', 'Crear Categoría')
 
 @section('content_header')
 <h2>Crear Nueva Categoría</h2>
@@ -10,17 +10,18 @@
 
 <div class="card">
     <div class="card-body">
-        <form method="POST" action="#" enctype="multipart/form-data">
+        <form method="POST" action="{{route('categories.store')}}" enctype="multipart/form-data">
 
+            @csrf
             <div class="form-group">
                 <label for="">Nombre</label>
-                <input type="text" class="form-control" id="name" name='name' placeholder="Nombre de la categoría"
-                    value="">
+                <input type="text" class="form-control" id="title_name" name='name' placeholder="Nombre de la categoría"
+                    value="{{old('name')}}">
 
                 @error('name')
-                <span class="text-danger">
-                    <span>* </span>
-                </span>
+                    <span class="text-danger">
+                        <span>* {{$message}}</span>
+                    </span>
                 @enderror
             </div>
 
@@ -28,12 +29,12 @@
             <div class="form-group">
                 <label for="">Slug</label>
                 <input type="text" class="form-control" id="slug" name='slug' placeholder="Slug de la categoría" readonly
-                    value="">
+                    value="{{old('slug')}}">
 
                 @error('slug')
-                <span class="text-danger">
-                    <span>*{{ $message }}</span>
-                </span>
+                    <span class="text-danger">
+                        <span>*{{ $message }}</span>
+                    </span>
                 @enderror
             </div>
 
@@ -42,9 +43,9 @@
                 <input type="file" class="form-control-file" id="image" name='image'>
 
                 @error('image')
-                <span class="text-danger">
-                    <span>*{{ $message }}</span>
-                </span>
+                    <span class="text-danger">
+                        <span>*{{ $message }}</span>
+                    </span>
                 @enderror
             </div>
 
@@ -62,13 +63,13 @@
                 </div>
 
                 @error('status')
-                <span class="text-danger">
-                    <span>*{{ $message }}</span>
-                </span>
+                    <span class="text-danger">
+                        <span>*{{ $message }}</span>
+                    </span>
                 @enderror
             </div>
 
-            <label for="">Destacado</label>
+            <label for="">¿Es Destacado?</label>
             <div class="form-group">
                 <div class="form-check form-check-inline">
                     <label class="form-check-label">No</label>
