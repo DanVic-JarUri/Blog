@@ -331,6 +331,12 @@ return [
         ],
         ['header' => 'PANEL'],
         [
+            'text' => ' Ir al Blog',
+            'route' => 'home.index',
+            'icon' => 'fa fa-home',
+            
+        ],
+        [
             'text' => 'Artículos',
             'route' => 'articles.index',
             'icon' => 'fas fa-poll',

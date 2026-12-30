@@ -1,43 +1,46 @@
-@extends()
+@extends('layouts.base')
 
 @section('styles')
+    <link rel="stylesheet" href="{{asset('css/login/css/reset.css')}}">
 @endsection
+
+@section('title', 'Crear Nueva Contraseña')
 
 @section('content')
 
-<form method="POST" class="form" action="#">
-    @csrf
-    
-    <input type="hidden" name="token" value="{{ $token }}">
+    <form method="POST" class="form" action="{{route('password.update')}}">
+        @csrf
+        
+        <input type="hidden" name="token" value="{{ $token }}">
 
-    <h2 class="reset-title">Crear contraseña</h2>
+        <h2 class="reset-title">Crear contraseña</h2>
 
-    <div class="content-reset">
-        <input class="form-email" id="email" type="email" name="email" placeholder="Ingrese el correo electrónico" value="" required>
+        <div class="content-reset">
+            <input class="form-email" id="email" type="email" name="email" placeholder="Ingrese el correo electrónico" value="{{$email ?? old('email')}}" required>
 
-        @error('email')
-        <span class="text-danger">
-            *{{ $message }}
-        </span>
-        @enderror
-    </div>
+            @error('email')
+            <span class="text-danger">
+                *{{ $message }}
+            </span>
+            @enderror
+        </div>
 
-    <div class="content-reset">
-        <input class="form-password" id="password" type="password" name="password" placeholder="Ingrese la nueva contraseña" required>
+        <div class="content-reset">
+            <input class="form-password" id="password" type="password" name="password" placeholder="Ingrese la nueva contraseña" required>
 
-        @error('password')
-        <span class="text-danger">
-            *{{ $message }}
-        </span>
-        @enderror
-    </div>
+            @error('password')
+            <span class="text-danger">
+                *{{ $message }}
+            </span>
+            @enderror
+        </div>
 
-    <div class="content-reset">
-        <input class="form-password-confirm" id="password-confirm" type="password" name="password_confirmation"  placeholder="Confirme la contraseña" required>
-    </div>
+        <div class="content-reset">
+            <input class="form-password-confirm" id="password-confirm" type="password" name="password_confirmation"  placeholder="Confirme la contraseña" required>
+        </div>
 
-    <input type="submit" value="Enviar" class="button send">
+        <input type="submit" value="Enviar" class="button send">
 
-</form>
+    </form>
 
 @endsection

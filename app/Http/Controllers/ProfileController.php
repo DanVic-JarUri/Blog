@@ -8,6 +8,7 @@ use App\Models\Profile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 
 class ProfileController extends Controller
 {
@@ -41,19 +42,23 @@ class ProfileController extends Controller
 
     public function edit(Profile $profile)
     {
+        $this->authorize('view', $profile);
         return view('subscriber.profiles.edit', compact('profile'));
     }
 
     public function update(ProfileRequest $request, Profile $profile)
     {
+        $this->authorize('update', $profile);
         /** @var \App\Models\User $user */
         //Notación PHPDoc para ayudar a Intelephense a identificar la variable $user como una instancia del modelo User
         $user = Auth::user();
 
         if($request->hasFile('photo')){
             //Eliminar foto anterior
-            Storage::disk('public')->delete($profile->photo);
-
+            //File::delete(public_path('storage/' . $profile->photo));
+            if ($profile->photo) {
+                Storage::disk('public')->delete($profile->photo);
+            }
             //Asignar nueva foto
             //$profile['photo'] = $request->file('photo')->store('profiles');
             $photo = $request['photo']->store('profiles'); #Esta es otra forma de hacerlo 
